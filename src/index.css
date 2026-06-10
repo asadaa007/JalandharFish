@@ -1,0 +1,208 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-aqua text-white;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .text-gradient-ocean {
+    @apply bg-ocean-gradient bg-clip-text text-transparent;
+  }
+
+  .text-gradient-fry {
+    @apply bg-fry-gradient bg-clip-text text-transparent;
+  }
+
+  /* Light glass for cream sections */
+  .glass {
+    @apply border border-ocean/10 bg-white/70 backdrop-blur-xl;
+  }
+
+  /* Dark glass for immersive sections */
+  .glass-dark {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .card-surface {
+    @apply border border-ocean/10 bg-white shadow-soft;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 disabled:opacity-50;
+  }
+
+  .btn-fry {
+    @apply btn bg-fry-gradient text-ink shadow-fry hover:-translate-y-0.5 hover:shadow-fry-lg;
+  }
+
+  .btn-ocean {
+    @apply btn bg-ocean-gradient text-white shadow-ocean hover:-translate-y-0.5 hover:shadow-aqua;
+  }
+
+  .btn-outline {
+    @apply btn border border-ocean/25 bg-white/60 text-ocean backdrop-blur-md hover:border-ocean hover:bg-white hover:text-ocean-deep;
+  }
+
+  .btn-outline-light {
+    @apply btn border border-white/30 bg-white/10 text-white backdrop-blur-md hover:border-fry hover:bg-white/20 hover:text-fry;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-aqua;
+  }
+
+  .heading-xl {
+    @apply font-serif text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl;
+  }
+
+  .heading-lg {
+    @apply font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ocean/15 bg-white px-3 py-1 text-xs font-medium text-ocean;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eaf2f7;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#0f4c81, #1fa5a5);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1fa5a5;
+}
+
+/* ============================================================
+   Section surfaces
+   .surface-cream  -> light fresh background with aqua/ocean wash
+   .surface-white  -> clean white background
+   .surface-deep   -> dark immersive ocean background
+   ============================================================ */
+.surface-cream,
+.surface-white,
+.surface-deep {
+  position: relative;
+  isolation: isolate;
+}
+
+.surface-cream {
+  background-color: #fff8ee;
+}
+.surface-white {
+  background-color: #ffffff;
+}
+.surface-deep {
+  background-color: #08233d;
+}
+
+.surface-cream::before,
+.surface-white::before,
+.surface-deep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.surface-cream::before {
+  background:
+    radial-gradient(55% 45% at 10% 0%, rgba(31, 165, 165, 0.1), transparent 60%),
+    radial-gradient(45% 50% at 100% 100%, rgba(15, 76, 129, 0.08), transparent 65%),
+    radial-gradient(40% 40% at 90% 8%, rgba(244, 163, 0, 0.06), transparent 60%);
+}
+
+.surface-white::before {
+  background:
+    radial-gradient(50% 40% at 100% 0%, rgba(31, 165, 165, 0.07), transparent 60%),
+    radial-gradient(45% 50% at 0% 100%, rgba(15, 76, 129, 0.06), transparent 65%);
+}
+
+.surface-deep::before {
+  background:
+    radial-gradient(55% 50% at 12% 0%, rgba(31, 165, 165, 0.22), transparent 60%),
+    radial-gradient(45% 55% at 100% 100%, rgba(15, 76, 129, 0.4), transparent 65%),
+    radial-gradient(40% 40% at 90% 10%, rgba(244, 163, 0, 0.12), transparent 60%);
+}
+
+/* Soft glowing divider between stacked sections */
+.section-divider {
+  position: relative;
+}
+.section-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 1100px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(31, 165, 165, 0.5),
+    rgba(244, 163, 0, 0.4),
+    transparent
+  );
+  z-index: 1;
+}
+
+/* Reusable floating blurred glow orb (decorative) */
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Steam / mist layer for hero & cooking sections */
+.steam-layer {
+  background: radial-gradient(circle at 30% 70%, rgba(31, 165, 165, 0.3), transparent 45%),
+    radial-gradient(circle at 70% 30%, rgba(244, 163, 0, 0.18), transparent 45%);
+  filter: blur(40px);
+}
+
+/* Wavy gradient water shimmer */
+.water-shine {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
